@@ -1,0 +1,65 @@
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter, Outlet } from 'react-router-dom'
+import ROUTER_PATHS from '../constants/router-paths'
+import AuthRoute from './auth-route'
+import ProtectedRoute from './protected-route'
+
+const LoginForm = lazy(() => import('./login-page'))
+const MainPage = lazy(() => import('./main-page'))
+
+const router = createBrowserRouter([
+  {
+    path: ROUTER_PATHS.root,
+    element: (
+      <ProtectedRoute>
+        <Suspense fallback={<p>common app fallback</p>}>
+          <Outlet />
+        </Suspense>
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        index: true,
+        element: (
+          <Suspense fallback={<p>main page fallback</p>}>
+            <MainPage />
+          </Suspense>
+        ),
+      }
+    ],
+  },
+  {
+    path: ROUTER_PATHS.auth,
+    element: (
+      <AuthRoute>
+        <Suspense fallback={<p>common auth fallback</p>}>
+          <Outlet />
+        </Suspense>
+      </AuthRoute>
+    ),
+    children: [
+      {
+        path: ROUTER_PATHS.signIn,
+        element: (
+          <Suspense fallback={<p>sign-in fallback</p>}>
+            <LoginForm />
+          </Suspense>
+        ),
+      },
+      {
+        path: ROUTER_PATHS.signUp,
+        element: (
+          <Suspense fallback={<p>sign-up fallback</p>}>
+            <div>Sign up</div>
+          </Suspense>
+        ),
+      },
+    ],
+  },
+  {
+    path: '*',
+    element: <div>Not Found</div>
+  }
+])
+
+export default router

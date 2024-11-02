@@ -1,0 +1,38 @@
+import { PropsWithChildren } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import ROUTER_PATHS from '../constants/router-paths'
+import { USER_OPTIONS } from '../libs/query/user-options'
+
+export default function ProtectedRoute({ children }: PropsWithChildren) {
+  const { isLoading, error, data: user } = useQuery(USER_OPTIONS)
+  const location = useLocation()
+
+  if (isLoading) {
+    return <div>loading...</div>
+  }
+
+  if (error) {
+    return (
+      <div>
+        <h3>Error</h3>
+        <p>{error.message}</p>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <div>
+        <h3>Info</h3>
+        <p>
+          No Data
+          {' '}
+          <Link to={{ pathname: ROUTER_PATHS.signIn }} state={{ from: location }}>Login</Link>
+        </p>
+      </div>
+    )
+  }
+
+  return children
+}
