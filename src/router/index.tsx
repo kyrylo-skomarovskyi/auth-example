@@ -4,7 +4,7 @@ import ROUTER_PATHS from '../constants/router-paths'
 import AuthRoute from './auth-route'
 import ProtectedRoute from './protected-route'
 
-const LoginForm = lazy(() => import('./login-page'))
+const LoginForm = lazy(() => import('./sign-in-page'))
 const MainPage = lazy(() => import('./main-page'))
 
 const router = createBrowserRouter([

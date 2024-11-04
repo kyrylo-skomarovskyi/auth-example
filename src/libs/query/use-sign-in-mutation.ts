@@ -5,7 +5,7 @@ import ROUTER_PATHS from '../../constants/router-paths'
 import { createUserKey } from './user-options'
 
 interface LoginVariables {
-  email: string
+  username: string
   password: string
 }
 
@@ -16,12 +16,11 @@ export default function useSignInMutation() {
 
   return useMutation({
     mutationFn: async (variables: LoginVariables) => {
-      const response = await signIn(variables.email, variables.password)
+      const response = await signIn(variables.username, variables.password)
 
       return response
     },
-    onSuccess: (data, variables) => {
-      console.log(variables)
+    onSuccess: (data) => {
       const authKey = createUserKey()
       const redirectPath = state?.from ?? ROUTER_PATHS.root
       queryClient.setQueryData(authKey, data)

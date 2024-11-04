@@ -7,8 +7,7 @@ export function createUserKey() {
 
 export const USER_OPTIONS = queryOptions({
   queryKey: createUserKey(),
-  queryFn: async (...args) => {
-    console.log('User query', args)
+  queryFn: async () => {
     const response = await getUser()
 
     return response
