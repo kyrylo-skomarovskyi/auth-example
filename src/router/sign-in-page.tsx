@@ -6,7 +6,7 @@ export default function SignInPage() {
   const { state } = useLocation()
 
   return (
-    <div>
+    <div className="mx-auto max-w-2xl">
       <SignInForm />
 
       <Link
