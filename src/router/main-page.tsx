@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from 'react-router-dom'
 import SignOutButton from '../components/sign-out-button'
+import ROUTER_PATHS from '../constants/router-paths.ts';
 import { USER_OPTIONS } from '../libs/query/user-options'
 
 export default function MainPage() {
@@ -27,8 +28,8 @@ export default function MainPage() {
         <p>
           No Data
           {' '}
-          <Link to={{ pathname: '/login' }} state={{ from: location }}>
-            Login
+          <Link to={{ pathname: ROUTER_PATHS.signIn }} state={{ from: location }}>
+            Sign-in
           </Link>
         </p>
       </div>

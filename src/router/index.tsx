@@ -4,7 +4,8 @@ import ROUTER_PATHS from '../constants/router-paths'
 import AuthRoute from './auth-route'
 import ProtectedRoute from './protected-route'
 
-const LoginForm = lazy(() => import('./sign-in-page'))
+const SignInPage = lazy(() => import('./sign-in-page'))
+const SignUnPage = lazy(() => import('./sign-up-page'))
 const MainPage = lazy(() => import('./main-page'))
 
 const router = createBrowserRouter([
@@ -42,7 +43,7 @@ const router = createBrowserRouter([
         path: ROUTER_PATHS.signIn,
         element: (
           <Suspense fallback={<p>sign-in fallback</p>}>
-            <LoginForm />
+            <SignInPage />
           </Suspense>
         ),
       },
@@ -50,7 +51,7 @@ const router = createBrowserRouter([
         path: ROUTER_PATHS.signUp,
         element: (
           <Suspense fallback={<p>sign-up fallback</p>}>
-            <div>Sign up</div>
+            <SignUnPage />
           </Suspense>
         ),
       },

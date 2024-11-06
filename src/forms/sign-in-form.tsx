@@ -5,12 +5,13 @@ import { object, string } from 'yup'
 import useSignInMutation from '../libs/query/use-sign-in-mutation'
 
 const FIELDS = {
-  username: 'username',
+  email: 'email',
   password: 'password',
 } as const
 
-const loginSchema = object({
-  [FIELDS.username]: string()
+const signInSchema = object({
+  [FIELDS.email]: string()
+    .email()
     .trim()
     .required(),
   [FIELDS.password]: string()
@@ -30,14 +31,14 @@ export default function SignInForm() {
   } = useForm({
     mode: 'onBlur',
     defaultValues: {
-      [FIELDS.username]: '',
+      [FIELDS.email]: '',
       [FIELDS.password]: '',
     },
-    resolver: yupResolver(loginSchema),
+    resolver: yupResolver(signInSchema),
   })
   const onSubmit = handleSubmit(fields => {
     mutate({
-      username: fields[FIELDS.username],
+      email: fields[FIELDS.email],
       password: fields[FIELDS.password]
     })
   })
@@ -48,17 +49,17 @@ export default function SignInForm() {
 
       <form onSubmit={onSubmit}>
         <div>
-          <label htmlFor={FIELDS.username}>Username:</label>
+          <label htmlFor={FIELDS.email}>Username:</label>
 
-          <input id={FIELDS.username} {...register(FIELDS.username)} />
+          <input id={FIELDS.email} {...register(FIELDS.email)} />
 
-          <p>{errors.username?.message ?? ' '}</p>
+          <p>{errors.email?.message ?? ' '}</p>
         </div>
 
         <div>
           <label htmlFor={FIELDS.password}>Password:</label>
 
-          <input id={FIELDS.password} {...register(FIELDS.password)} type="password"/>
+          <input id={FIELDS.password} {...register(FIELDS.password)} type="password" />
 
           <p>{errors.password?.message ?? ' '}</p>
         </div>
@@ -73,7 +74,7 @@ export default function SignInForm() {
         </div>
       </form>
 
-      <DevTool control={control}/>
+      <DevTool control={control} />
     </div>
   )
 }

@@ -25,10 +25,16 @@ export default function ProtectedRoute({ children }: PropsWithChildren) {
     return (
       <div>
         <h3>Info</h3>
+
         <p>
           No Data
           {' '}
-          <Link to={{ pathname: ROUTER_PATHS.signIn }} state={{ from: location }}>Login</Link>
+          <Link
+            to={{ pathname: ROUTER_PATHS.signIn }}
+            state={{ from: location }}
+          >
+            Sign-in
+          </Link>
         </p>
       </div>
     )
