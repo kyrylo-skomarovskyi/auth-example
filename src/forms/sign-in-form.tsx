@@ -2,7 +2,17 @@ import { useForm }  from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { DevTool } from '@hookform/devtools'
 import { object, string } from 'yup'
-import useSignInMutation from '../libs/query/use-sign-in-mutation'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import PasswordField from '@/components/ui/password-field'
+import TextField from '@/components/ui/text-field'
+import useSignInMutation from '@/libs/query/use-sign-in-mutation'
 
 const FIELDS = {
   email: 'email',
@@ -27,7 +37,7 @@ export default function SignInForm() {
     control,
     register,
     handleSubmit,
-    formState: { isValid, isDirty, errors },
+    formState: { isValid, errors },
   } = useForm({
     mode: 'onBlur',
     defaultValues: {
@@ -44,37 +54,38 @@ export default function SignInForm() {
   })
 
   return (
-    <div>
-      <h3>Sign-in</h3>
+    <Card>
+      <CardHeader>
+        <CardTitle>Sign-in</CardTitle>
+      </CardHeader>
 
       <form onSubmit={onSubmit}>
-        <div>
-          <label htmlFor={FIELDS.email}>Username:</label>
+        <CardContent className="space-y-3">
+          <TextField
+            {...register(FIELDS.email)}
+            label="Email"
+            type="email"
+            error={errors.email?.message}
+          />
 
-          <input id={FIELDS.email} {...register(FIELDS.email)} />
+          <PasswordField
+            {...register(FIELDS.password)}
+            label="Password"
+            error={errors.password?.message}
+          />
+        </CardContent>
 
-          <p>{errors.email?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <label htmlFor={FIELDS.password}>Password:</label>
-
-          <input id={FIELDS.password} {...register(FIELDS.password)} type="password" />
-
-          <p>{errors.password?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <button
+        <CardFooter>
+          <Button
             type="submit"
-            disabled={isPending || !isValid || !isDirty}
+            disabled={isPending || !isValid}
           >
-            Sign in
-          </button>
-        </div>
+            Sign-in
+          </Button>
+        </CardFooter>
       </form>
 
       <DevTool control={control} />
-    </div>
+    </Card>
   )
 }

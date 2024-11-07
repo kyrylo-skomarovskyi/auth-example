@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Outlet } from 'react-router-dom'
-import ROUTER_PATHS from '../constants/router-paths'
+import ROUTER_PATHS from '@/constants/router-paths'
 import AuthRoute from './auth-route'
 import ProtectedRoute from './protected-route'
 
@@ -32,11 +32,13 @@ const router = createBrowserRouter([
   {
     path: ROUTER_PATHS.auth,
     element: (
-      <AuthRoute>
-        <Suspense fallback={<p>common auth fallback</p>}>
-          <Outlet />
-        </Suspense>
-      </AuthRoute>
+      <div className="mx-auto px-4 pt-4 max-w-md md:px-10 md:pt-10 space-y-4">
+        <AuthRoute>
+          <Suspense fallback={<p>common auth fallback</p>}>
+            <Outlet />
+          </Suspense>
+        </AuthRoute>
+      </div>
     ),
     children: [
       {

@@ -2,7 +2,17 @@ import { useForm }  from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { DevTool } from '@hookform/devtools'
 import { object, string, ref } from 'yup'
-import useSignUpMutation from '../libs/query/use-sign-up-mutation'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card'
+import PasswordField from '@/components/ui/password-field'
+import TextField from '@/components/ui/text-field'
+import useSignUpMutation from '@/libs/query/use-sign-up-mutation'
 
 const FIELDS = {
   email: 'email',
@@ -44,7 +54,7 @@ export default function SignUnForm() {
     register,
     handleSubmit,
     setError,
-    formState: { isValid, isDirty, errors },
+    formState: { isValid, errors },
   } = useForm({
     mode: 'onBlur',
     defaultValues: {
@@ -71,61 +81,58 @@ export default function SignUnForm() {
   })
 
   return (
-    <div>
-      <h3>Sign-Up</h3>
+    <Card>
+      <CardHeader>
+        <CardTitle>Sign-up</CardTitle>
+      </CardHeader>
 
       <form onSubmit={onSubmit}>
-        <div>
-          <label htmlFor={FIELDS.name}>Name:</label>
+        <CardContent className="space-y-3">
+          <TextField
+            {...register(FIELDS.name)}
+            label="Name"
+            type="text"
+            error={errors.name?.message}
+          />
 
-          <input id={FIELDS.name} {...register(FIELDS.name)} />
+          <TextField
+            {...register(FIELDS.surname)}
+            label="Surname"
+            type="text"
+            error={errors.surname?.message}
+          />
 
-          <p>{errors.name?.message ?? ' '}</p>
-        </div>
+          <TextField
+            {...register(FIELDS.email)}
+            label="Email"
+            type="email"
+            error={errors.email?.message}
+          />
 
-        <div>
-          <label htmlFor={FIELDS.surname}>Surname:</label>
+          <PasswordField
+            {...register(FIELDS.password)}
+            label="Password"
+            error={errors.password?.message}
+          />
 
-          <input id={FIELDS.surname} {...register(FIELDS.surname)} />
+          <PasswordField
+            {...register(FIELDS.confirmPassword)}
+            label="Confirm password"
+            error={errors.confirmPassword?.message}
+          />
+        </CardContent>
 
-          <p>{errors.surname?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <label htmlFor={FIELDS.email}>Email:</label>
-
-          <input id={FIELDS.email} {...register(FIELDS.email)} />
-
-          <p>{errors.email?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <label htmlFor={FIELDS.password}>Password:</label>
-
-          <input id={FIELDS.password} {...register(FIELDS.password)} type="password" />
-
-          <p>{errors.password?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <label htmlFor={FIELDS.confirmPassword}>Confirm password:</label>
-
-          <input id={FIELDS.confirmPassword} {...register(FIELDS.confirmPassword)} type="password" />
-
-          <p>{errors.confirmPassword?.message ?? ' '}</p>
-        </div>
-
-        <div>
-          <button
+        <CardFooter>
+          <Button
             type="submit"
-            disabled={isPending || !isValid || !isDirty}
+            disabled={isPending || !isValid}
           >
-            Sign in
-          </button>
-        </div>
+            Sign-up
+          </Button>
+        </CardFooter>
       </form>
 
-      <DevTool control={control} />
-    </div>
+      <DevTool control={control}/>
+    </Card>
   )
 }
