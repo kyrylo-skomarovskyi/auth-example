@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import { getUser } from '../../api.ts'
+import { getUser } from '@/api'
 
 export function createUserKey() {
   return ['/user'] as const

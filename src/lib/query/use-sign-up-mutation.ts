@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { signUp, type SignUpVariables } from '../../api.ts'
-import { createUserKey } from './user-options.ts'
-import ROUTER_PATHS from '../../constants/router-paths.ts'
+import { signUp, type SignUpVariables } from '@/api'
+import ROUTER_PATHS from '@/constants/router-paths'
+import { createUserKey } from './user-options'
 
 export default function useSignUpMutation() {
   const queryClient = useQueryClient()

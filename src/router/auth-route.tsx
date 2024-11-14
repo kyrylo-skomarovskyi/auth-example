@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { USER_OPTIONS } from '@/lib/query/user-options'
-import ROUTER_PATHS from '../constants/router-paths'
+import ROUTER_PATHS from '@/constants/router-paths'
 
 export default function AuthRoute({ children }: PropsWithChildren) {
   const { isLoading, error, data: user } = useQuery(USER_OPTIONS)
