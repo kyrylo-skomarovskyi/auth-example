@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/card'
 import PasswordField from '@/components/ui/password-field'
 import TextField from '@/components/ui/text-field'
-import useSignUpMutation from '@/libs/query/use-sign-up-mutation'
+import useSignUpMutation from '@/lib/query/use-sign-up-mutation'
 
 const FIELDS = {
   email: 'email',

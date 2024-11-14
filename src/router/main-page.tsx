@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from 'react-router-dom'
 import SignOutButton from '../components/sign-out-button'
 import ROUTER_PATHS from '../constants/router-paths.ts';
-import { USER_OPTIONS } from '../libs/query/user-options'
+import { USER_OPTIONS } from '@/lib/query/user-options'
 
 export default function MainPage() {
   const location = useLocation()

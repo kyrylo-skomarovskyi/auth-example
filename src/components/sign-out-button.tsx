@@ -1,5 +1,5 @@
 import { ComponentProps } from 'react'
-import useSignOutMutation from '../libs/query/use-sign-out-mutation'
+import useSignOutMutation from '@/lib/query/use-sign-out-mutation'
 
 type SignOutButtonProps = Omit<ComponentProps<'button'>, 'type' | 'onClick'>
 

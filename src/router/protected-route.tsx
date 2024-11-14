@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import ROUTER_PATHS from '../constants/router-paths'
-import { USER_OPTIONS } from '../libs/query/user-options'
+import { USER_OPTIONS } from '@/lib/query/user-options'
 
 export default function ProtectedRoute({ children }: PropsWithChildren) {
   const { isLoading, error, data: user } = useQuery(USER_OPTIONS)

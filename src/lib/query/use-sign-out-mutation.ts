@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { createUserKey } from './user-options'
-import { signOut } from '../../api'
-import ROUTER_PATHS from '../../constants/router-paths'
+import { createUserKey } from './user-options.ts'
+import { signOut } from '../../api.ts'
+import ROUTER_PATHS from '../../constants/router-paths.ts'
 
 export default function useSignOutMutation() {
   const queryClient = useQueryClient()
