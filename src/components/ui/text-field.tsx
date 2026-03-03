@@ -18,8 +18,6 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(({ label, error, 
           {...props}
           ref={ref}
           id={inputId}
-          placeholder="Email"
-          type="email"
           isValid={!error}
         />
 

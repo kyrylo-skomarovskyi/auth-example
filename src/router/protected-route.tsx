@@ -1,6 +1,7 @@
 import { PropsWithChildren } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
+import { Button } from '@/components/ui/button'
 import ROUTER_PATHS from '@/constants/router-paths'
 import { USER_OPTIONS } from '@/lib/query/user-options'
 
@@ -9,12 +10,12 @@ export default function ProtectedRoute({ children }: PropsWithChildren) {
   const location = useLocation()
 
   if (isLoading) {
-    return <div>loading...</div>
+    return <div className="w-fit px-2 mx-auto">loading...</div>
   }
 
   if (error) {
     return (
-      <div>
+      <div className="w-fit px-2 mx-auto">
         <h3>Error</h3>
         <p>{error.message}</p>
       </div>
@@ -23,18 +24,20 @@ export default function ProtectedRoute({ children }: PropsWithChildren) {
 
   if (!user) {
     return (
-      <div>
+      <div className="w-fit px-2 mx-auto">
         <h3>Info</h3>
 
         <p>
           No Data
           {' '}
-          <Link
-            to={{ pathname: ROUTER_PATHS.signIn }}
-            state={{ from: location }}
-          >
-            Sign-in
-          </Link>
+          <Button asChild>
+            <Link
+              to={{ pathname: ROUTER_PATHS.signIn }}
+              state={{ from: location }}
+            >
+              Sign-in
+            </Link>
+          </Button>
         </p>
       </div>
     )

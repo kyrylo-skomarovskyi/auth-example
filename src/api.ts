@@ -1,3 +1,5 @@
+import asyncIndexDBStore from '@/async-index-db'
+
 interface User {
   id: string
   email: string
@@ -8,6 +10,22 @@ interface User {
 }
 
 const USERS: Array<User> = []
+const DD_NAME = 'auth-example'
+const DB_VERSION = 1
+const sessionStorePromise = asyncIndexDBStore<IDBValidKey>({
+  bdName: DD_NAME,
+  storeName: 'session',
+  dbVersion: 2,
+})
+const usersStorePromise = asyncIndexDBStore<Omit<User, 'id'>>({
+  bdName: DD_NAME,
+  storeName: 'users',
+  dbVersion: DB_VERSION,
+  storeOptions: {
+    keyPath: 'id',
+    autoIncrement: true,
+  },
+})
 
 let user: Omit<User, 'password'> | null = null
 
@@ -32,24 +50,16 @@ function omit<T, K extends keyof T>(object: T, keys: Array<K>): Omit<T, K> {
 export type SignUpVariables = Omit<Required<User>, 'id' | 'role'>
 
 export async function signUp(variables: SignUpVariables) {
-  await delay(2 * 1_000 * Math.random())
-
-  const exist = USERS.some(({ email }) => email === variables.email)
-
-  if (exist) {
-    throw new Error('A user with this email already exists.')
-  }
-
-  const id = USERS.length + 1
   const newUser = {
     ...variables,
-    id: id.toString(),
     role: 'user',
   }
 
-  USERS.push(newUser)
+  const [usersStore, sessionStore] = await Promise.all([usersStorePromise, sessionStorePromise])
+  const id = await usersStore.add(newUser)
+  await sessionStore.add(id)
 
-  user = omit(newUser, ['password'])
+  user = omit({ id: id.toString(), ...newUser }, ['password'])
 
   return user
 }

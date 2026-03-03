@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { createBrowserRouter, Outlet } from 'react-router-dom'
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom'
 import ROUTER_PATHS from '@/constants/router-paths'
 import AuthRoute from './auth-route'
 import ProtectedRoute from './protected-route'
@@ -65,4 +65,6 @@ const router = createBrowserRouter([
   }
 ])
 
-export default router
+export default function AppRouter() {
+  return <RouterProvider router={router} />
+}
